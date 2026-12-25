@@ -3,7 +3,7 @@ defmodule Echo.ServerTest do
 
   describe "call" do
     setup do
-      {:ok, pid} = Echo.Server.start_link([])
+      {:ok, pid} = Echo.Server.start_link(%{})
 
       %{pid: pid}
     end

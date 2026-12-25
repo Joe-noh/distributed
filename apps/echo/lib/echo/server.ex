@@ -15,8 +15,12 @@ defmodule Echo.Server do
     {:reply, request, state}
   end
 
-  def start_link(_) do
-    GenServer.start_link(__MODULE__, %{})
+  def child_spec(opts) do
+    %{start: {__MODULE__, :start_link, [opts]}}
+  end
+
+  def start_link(opts) do
+    GenServer.start_link(__MODULE__, %{}, name: Map.get(opts, :name))
   end
 
   def call(pid, term) do

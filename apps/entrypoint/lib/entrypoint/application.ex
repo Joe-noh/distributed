@@ -9,7 +9,12 @@ defmodule Entrypoint.Application do
 
     children = [
       {Cluster.Supervisor, [topologies, [name: Entrypoint.ClusterSupervisor]]},
-      Supervisor.child_spec({Echo.Server, []}, [])
+      {Horde.Registry, [name: Entrypoint.Registry, members: :auto, keys: :unique]},
+      {
+        Horde.DynamicSupervisor,
+        [name: Entrypoint.DynamicSupervisor, members: :auto, strategy: :one_for_one]
+      },
+      Entrypoint.Manager
     ]
 
     opts = [strategy: :one_for_one, name: Entrypoint.Supervisor]

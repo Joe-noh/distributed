@@ -26,6 +26,7 @@ defmodule Entrypoint.MixProject do
   defp deps do
     [
       {:echo, in_umbrella: true},
+      {:horde, "~> 0.10"},
       {:libcluster, "~> 3.6"}
     ]
   end
