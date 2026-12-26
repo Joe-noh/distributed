@@ -15,7 +15,7 @@ defmodule Distributed.Application do
         Horde.DynamicSupervisor,
         [name: Distributed.DynamicSupervisor, members: :auto, strategy: :one_for_one]
       },
-      {Bandit, Keyword.merge([plug: Distributed.Plug.Router], router_opts)},
+      {Bandit, Keyword.merge([plug: Distributed.Plug.Endpoint], router_opts)},
       Distributed.Manager
     ]
 
