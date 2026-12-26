@@ -1,9 +1,9 @@
-defmodule Entrypoint.MixProject do
+defmodule Distributed.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :entrypoint,
+      app: :distributed,
       version: "0.1.0",
       build_path: "../../_build",
       config_path: "../../config/config.exs",
@@ -19,7 +19,7 @@ defmodule Entrypoint.MixProject do
   def application do
     [
       extra_applications: [:logger],
-      mod: {Entrypoint.Application, []}
+      mod: {Distributed.Application, []}
     ]
   end
 
