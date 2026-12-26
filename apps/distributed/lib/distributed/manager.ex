@@ -1,4 +1,4 @@
-defmodule Entrypoint.Manager do
+defmodule Distributed.Manager do
   use GenServer
 
   def start_link(_) do
@@ -18,13 +18,13 @@ defmodule Entrypoint.Manager do
   end
 
   def via(name) do
-    {:via, Horde.Registry, {Entrypoint.Registry, name}}
+    {:via, Horde.Registry, {Distributed.Registry, name}}
   end
 
   defp spawn_app(module, name) do
     if Horde.Registry.lookup(via(name)) == [] do
       Horde.DynamicSupervisor.start_child(
-        Entrypoint.DynamicSupervisor,
+        Distributed.DynamicSupervisor,
         {module, %{name: via(name)}}
       )
     end

@@ -1,4 +1,4 @@
-defmodule Distributed.MixProject do
+defmodule DistributedDemo.MixProject do
   use Mix.Project
 
   def project do
