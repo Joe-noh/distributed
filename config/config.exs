@@ -6,3 +6,6 @@ config :distributed,
       strategy: Cluster.Strategy.LocalEpmd
     ]
   ]
+
+config :mnesia,
+  dir: ~c'.mnesia/#{Mix.env()}/#{node()}'
