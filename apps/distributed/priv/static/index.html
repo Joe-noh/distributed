@@ -11,12 +11,21 @@
   <body>
     <main>
       <section>
-        <h2>Echo</h2>
+        <h3>Echo</h3>
         <form data-on:submit="@post('/echo', { contentType: 'form' })">
           <input type="text" name="input" required />
           <button type="submit">Send</button>
           <pre id="echo-response"></pre>
         </form>
+      </section>
+
+      <section>
+        <h3>Database</h3>
+        <form data-on:submit="@post('/tasks', { contentType: 'form' })">
+          <input type="text" name="title" placeholder="Something to do" required />
+          <button type="submit">Add Task</button>
+        </form>
+        <ul id="task-list" data-init="@get('/tasks')"></ul>
       </section>
     </main>
   </body>

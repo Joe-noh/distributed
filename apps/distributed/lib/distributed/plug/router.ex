@@ -15,6 +15,35 @@ defmodule Distributed.Plug.Router do
     end
   end
 
+  get "/tasks" do
+    {:ok, tasks} = Database.Task.list()
+
+    conn
+    |> put_resp_content_type("text/html")
+    |> send_resp(200, task_list(tasks))
+  end
+
+  post "/tasks" do
+    %{"title" => title} = conn.params
+
+    {:ok, tasks} = Database.Task.create(title)
+
+    conn
+    |> put_resp_content_type("text/html")
+    |> send_resp(200, task_list(tasks))
+  end
+
+  post "/tasks/:id/toggle" do
+    %{"id" => id} = conn.path_params
+    {id, _} = Integer.parse(id)
+
+    {:ok, tasks} = Database.Task.toggle(id)
+
+    conn
+    |> put_resp_content_type("text/html")
+    |> send_resp(200, task_list(tasks))
+  end
+
   match _ do
     index_html = Path.join(:code.priv_dir(:distributed), "static/index.html")
 
@@ -25,5 +54,18 @@ defmodule Distributed.Plug.Router do
     else
       send_resp(conn, 404, "Not Found")
     end
+  end
+
+  defp task_list(tasks) do
+    list =
+      Enum.map(tasks, fn task ->
+        ~s"""
+        <li data-on:click="@post('/tasks/#{task.id}/toggle')">
+          #{if task.done, do: "<s>#{task.title}</s>", else: task.title}
+        </li>
+        """
+      end)
+
+    ~s[<ul id="task-list">#{list}</ul>]
   end
 end

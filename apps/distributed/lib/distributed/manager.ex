@@ -13,6 +13,7 @@ defmodule Distributed.Manager do
   @impl true
   def handle_continue(:spawn_apps, state) do
     spawn_app(Echo.Server, :echo)
+    spawn_app(Database.Server, :database)
 
     {:noreply, state}
   end

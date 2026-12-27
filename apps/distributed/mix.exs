@@ -26,6 +26,7 @@ defmodule Distributed.MixProject do
   defp deps do
     [
       {:echo, in_umbrella: true},
+      {:database, in_umbrella: true},
       {:bandit, "~> 1.16"},
       {:horde, "~> 0.10"},
       {:libcluster, "~> 3.6"}
